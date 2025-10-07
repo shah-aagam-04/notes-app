@@ -5,8 +5,10 @@ import {useToast} from "#imports";
 import {AuthFormType} from "~/types/authFormType";
 
 defineProps<{
-    type: AuthFormType.LOGIN | AuthFormType.REGISTER
+    type: AuthFormType.LOGIN | AuthFormType.SIGNUP
 }>();
+
+
 
 const schema = z.object({
     email: z.email('Invalid email'),
@@ -27,7 +29,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>){
 </script>
 
 <template>
-    <UForm :schema="schema" :state="state" @submit="onSubmit" class="mt-4 space-y-4">
+    <UForm :schema="schema" :state="state" @submit.prevent="onSubmit" class="mt-4 space-y-4">
         <UFormField label="Email Address" name="email" :ui="{
             label: 'text-white block font-medium'
         }">
@@ -38,7 +40,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>){
         }" >
             <UInput class="w-[375px]" variant="subtle" v-model="state.password" type="password" placeholder="*********" />
         </UFormField>
-        <UButton type="submit" class=" mt-2 rounded-2xl bg-[#FFAC00] hover:bg-[#FFAC00]/50 font-bold text-[#4B360A] w-[375px] justify-center " trailing-icon="i-lucide-arrow-right">Sign Up </UButton>
+        <UButton type="submit"
+            class="mt-2 rounded-2xl bg-[#FFAC00] hover:bg-[#FFAC00]/50 font-bold text-[#4B360A] w-[375px] justify-center " 
+            trailing-icon="i-lucide-arrow-right">{{type}} </UButton
+        >
     </UForm>
 </template>
 

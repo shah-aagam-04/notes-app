@@ -1,4 +1,4 @@
 export enum AuthFormType {
     LOGIN = "Login",
-    REGISTER = "Register"
+    SIGNUP = "Sign Up"
 }
