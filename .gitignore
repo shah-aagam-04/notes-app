@@ -28,3 +28,4 @@ logs
 /lib/generated/prisma
 
 /app/generated/prisma
+prisma/dev.db
